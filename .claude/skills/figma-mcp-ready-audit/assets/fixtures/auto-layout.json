@@ -1,0 +1,42 @@
+{
+  "description": "用于人工验证 auto-layout 规则",
+  "rootNode": {
+    "id": "1:1", "name": "Page1", "type": "PAGE",
+    "children": [
+      {
+        "id": "2:1", "name": "PaymentMethods", "type": "FRAME",
+        "layoutMode": "NONE",
+        "children": [
+          { "id": "3:1", "name": "card-alipay", "type": "FRAME", "x": 0, "y": 0, "width": 200, "height": 80 },
+          { "id": "3:2", "name": "card-wechat", "type": "FRAME", "x": 0, "y": 96, "width": 200, "height": 80 },
+          { "id": "3:3", "name": "card-card",   "type": "FRAME", "x": 0, "y": 192, "width": 200, "height": 80 },
+          { "id": "3:4", "name": "card-bank",   "type": "FRAME", "x": 0, "y": 288, "width": 200, "height": 80 }
+        ]
+      },
+      {
+        "id": "2:2", "name": "Toolbar", "type": "FRAME",
+        "layoutMode": "HORIZONTAL",
+        "paddingLeft": 16, "paddingRight": 18, "paddingTop": 12, "paddingBottom": 12,
+        "itemSpacing": 12,
+        "children": [
+          { "id": "3:5", "name": "btn-1", "type": "FRAME" },
+          { "id": "3:6", "name": "btn-2", "type": "FRAME" }
+        ]
+      },
+      {
+        "id": "2:3", "name": "NavList", "type": "FRAME",
+        "layoutMode": "VERTICAL",
+        "itemSpacing": 8,
+        "children": [
+          { "id": "3:7", "name": "a", "type": "FRAME", "y": 0 },
+          { "id": "3:8", "name": "b", "type": "FRAME", "y": 14 },
+          { "id": "3:9", "name": "c", "type": "FRAME", "y": 22 },
+          { "id": "3:10","name": "d", "type": "FRAME", "y": 30 }
+        ]
+      }
+    ]
+  },
+  "expectedFindings": [
+    { "id": "L-001", "severity": "blocker", "nodeId": "2:1", "rule": "should-be-auto-layout" }
+  ]
+}

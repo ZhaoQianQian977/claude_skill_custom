@@ -1,0 +1,26 @@
+{
+  "description": "复用维度心算夹具",
+  "rootNode": {
+    "id": "1:1", "name": "Page1", "type": "PAGE",
+    "children": [
+      { "id": "2:1", "name": "btn-primary-A", "type": "FRAME",
+        "width": 120, "height": 40, "fingerprint": "btn-primary@120x40#3b82f6" },
+      { "id": "2:2", "name": "btn-primary-B", "type": "FRAME",
+        "width": 120, "height": 40, "fingerprint": "btn-primary@120x40#3b82f6" },
+      { "id": "2:3", "name": "btn-primary-C", "type": "FRAME",
+        "width": 120, "height": 40, "fingerprint": "btn-primary@120x40#3b82f6" },
+      { "id": "2:4", "name": "BtnPrimary-detached", "type": "FRAME",
+        "wasInstance": true, "fingerprint": "btn-primary@120x40#3b82f6" },
+      { "id": "2:5", "name": "Buttons/Primary/Default", "type": "COMPONENT" },
+      { "id": "2:6", "name": "Buttons/Primary/Default", "type": "INSTANCE",
+        "componentId": "2:5", "overrides": { "width": 140 } },
+      { "id": "2:7", "name": "Buttons/Primary/Default", "type": "INSTANCE",
+        "componentId": "2:5", "overrides": { "width": 160 } }
+    ]
+  },
+  "expectedFindings": [
+    { "id": "C-001", "severity": "blocker", "nodeIds": ["2:1","2:2","2:3"], "rule": "duplicate-uncomponentized" },
+    { "id": "C-002", "severity": "suggest", "nodeId": "2:4", "rule": "detached-instance" },
+    { "id": "C-003", "severity": "suggest", "nodeIds": ["2:6","2:7"], "rule": "missing-variant" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "T.color-similar": "off"
+  },
+  "thresholds": {
+    "naming": { "maxDepth": 8 },
+    "tokens": { "colorDuplicateMin": 3 }
+  },
+  "tokenWhitelist": {
+    "color": [
+      { "name": "color/brand/primary", "hex": "#3b82f6" },
+      { "name": "color/text/default", "hex": "#111827" }
+    ]
+  },
+  "namingConventions": {
+    "allowedPattern": "^[a-z][a-z0-9-]*(/[a-z0-9-]+)*$"
+  }
+}

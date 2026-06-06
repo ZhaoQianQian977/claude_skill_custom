@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "figma-audit.config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rules": {
+      "type": "object",
+      "description": "按规则 ID 关闭 / 调整严重度。值为 \"off\" 或 \"blocker\" | \"suggest\" | \"hint\"",
+      "additionalProperties": {
+        "enum": ["off", "blocker", "suggest", "hint"]
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "naming": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "defaultNamePattern": { "type": "string", "description": "正则,命中即视为默认名" },
+            "maxDepth": { "type": "integer", "minimum": 1 },
+            "redundantGroupThreshold": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "paddingTolerance": { "type": "number", "minimum": 0 },
+            "gapVariance": { "type": "number", "minimum": 0 },
+            "lineUpVariance": { "type": "number", "minimum": 0 }
+          }
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "duplicateThreshold": { "type": "integer", "minimum": 2 }
+          }
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "colorDuplicateMin": { "type": "integer", "minimum": 2 },
+            "colorSimilarDeltaE": { "type": "number", "minimum": 0 },
+            "typoDuplicateMin": { "type": "integer", "minimum": 2 },
+            "radiusSpacingNonGridMin": { "type": "integer", "minimum": 1 },
+            "shadowDuplicateMin": { "type": "integer", "minimum": 2 }
+          }
+        }
+      }
+    },
+    "tokenWhitelist": {
+      "type": "object",
+      "description": "项目已有 token 名单。命中即直接绑定,不创建新 token。",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "hex"],
+            "properties": {
+              "name": { "type": "string" },
+              "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          }
+        },
+        "textStyle": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "fontSize"],
+            "properties": {
+              "name": { "type": "string" },
+              "fontFamily": { "type": "string" },
+              "fontSize": { "type": "number" },
+              "lineHeight": { "type": "number" },
+              "fontWeight": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "namingConventions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowedPattern": { "type": "string", "description": "节点名应匹配的正则;不匹配则报 ⚪ 提示" }
+      }
+    }
+  }
+}
